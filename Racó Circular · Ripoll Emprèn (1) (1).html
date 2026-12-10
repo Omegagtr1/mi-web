@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Racó Circular · Ripoll Emprèn</title>
+<meta name="claude:search" content="Web escolar del projecte Ripoll Emprèn: Racó Circular, un servei d’intercanvi de llibres, roba i material escolar entre l’alumnat de l’INS Lluís Companys. Inclou calculadora d’estalvi, novetats filtrables, votació, pla de projecte i formulari de contacte. Estil verd i taronja, similar a un mercat de segona mà o banc de llibres.">
+<style>
+:root{--bg:#fbf8f1;--card:#fff;--ink:#1f2a24;--mut:#5d6b63;--g:#2f7d4f;--gt:#fff;--o:#f08a24;--soft:#e6f2ea;--line:#e4ddcc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a16;--card:#1d2620;--ink:#eef3ee;--mut:#a3b3a8;--g:#5fc58a;--gt:#10231a;--o:#ffa53d;--soft:#223329;--line:#2e3b32;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a16;--card:#1d2620;--ink:#eef3ee;--mut:#a3b3a8;--g:#5fc58a;--gt:#10231a;--o:#ffa53d;--soft:#223329;--line:#2e3b32;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0 0 .5rem}
+h1{font-size:clamp(2.3rem,7vw,3.8rem)}h2{font-size:clamp(1.6rem,4vw,2.2rem)}h3{font-size:1.15rem}
+section,.in{max-width:1000px;margin:0 auto;padding:3.2rem 1.2rem}
+.band{background:var(--soft)}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:1rem;padding:.55rem 1.2rem}
+nav b{display:flex;align-items:center;gap:.5rem;white-space:nowrap}
+nav .ls{display:flex;gap:.2rem;overflow-x:auto;margin-left:auto}
+nav a{color:var(--mut);text-decoration:none;font-size:.88rem;padding:.3rem .7rem;border-radius:99px;white-space:nowrap}
+nav a.on{background:var(--soft);color:var(--g);font-weight:700}
+.hero{display:grid;gap:2rem;align-items:center;grid-template-columns:1.1fr .9fr}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}}
+.hero p{color:var(--mut);font-size:1.1rem;max-width:520px}
+@media(max-width:760px){.hero p{margin:.5rem auto 1.2rem}}
+.tag{display:inline-block;background:var(--soft);color:var(--g);border-radius:99px;padding:.2rem .8rem;font-size:.8rem;font-weight:700;margin-bottom:.8rem}
+.btn{display:inline-block;background:var(--g);color:var(--gt);border:0;border-radius:99px;padding:.7rem 1.3rem;font:700 1rem inherit;font-family:inherit;text-decoration:none;cursor:pointer;margin:.2rem}
+.btn.o{background:var(--o);color:#1f2a24}
+.stats{display:flex;gap:1.5rem;margin-top:1.5rem;flex-wrap:wrap}
+@media(max-width:760px){.stats{justify-content:center}}
+.stats b{display:block;font:700 1.8rem Georgia,serif;color:var(--g)}.stats span{font-size:.8rem;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-top:1.2rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem}
+.card .e{font-size:1.9rem}.card p{color:var(--mut);margin:.3rem 0 0}
+.pill{display:inline-block;border:1px solid var(--g);color:var(--g);border-radius:99px;padding:.2rem .8rem;margin:.2rem;font-size:.9rem}
+.calc label{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem 0;border-bottom:1px dashed var(--line)}
+.calc input[type=number]{width:70px;padding:.4rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1rem}
+.res{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}.res div{flex:1;min-width:120px;background:var(--soft);border-radius:12px;padding:.8rem;text-align:center}
+.res b{display:block;font:700 1.6rem Georgia,serif;color:var(--g)}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1rem 0}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:.35rem .9rem;cursor:pointer;font-size:.9rem}
+.tabs button.on{background:var(--g);color:var(--gt);border-color:var(--g)}
+.news{border-left:4px solid var(--o);padding:.1rem 0 .1rem 1rem;margin:1rem 0}.news small{color:var(--mut)}
+.news[hidden]{display:none}
+.poll button{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;margin:.5rem 0;font-size:1rem;cursor:pointer;position:relative;overflow:hidden}
+.poll i{position:absolute;inset:0 auto 0 0;background:var(--soft);transition:width .4s}.poll span{position:relative}
+.poll button.me{border-color:var(--g);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{padding:.5rem;border-bottom:1px solid var(--line);text-align:left}
+.sc{overflow-x:auto}
+form{display:grid;gap:.8rem;max-width:520px}
+input,select,textarea{width:100%;padding:.65rem;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.err{color:#c0392b;font-size:.85rem;min-height:1.1em}
+footer{text-align:center;color:var(--mut);padding:2rem 1rem;font-size:.85rem}
+svg{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<nav>
+<b><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2f7d4f"/><path d="M8 27l8-12 5 7 3-4 8 9z" fill="#fff"/><path d="M26 9a7 7 0 1 1-6 10" stroke="#f08a24" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Racó Circular</b>
+<div class="ls" id="nav"><a href="#idea">Idea</a><a href="#oferta">Oferta</a><a href="#calc">Calculadora</a><a href="#public">Públic</a><a href="#novetats">Novetats</a><a href="#pla">Pla</a><a href="#contacte">Contacte</a></div>
+</nav>
+
+<section class="hero">
+<div>
+<span class="tag">Ripoll Emprèn · INS Lluís Companys</span>
+<h1>Racó Circular</h1>
+<p><b>Dóna-li una segona vida.</b> Intercanvi de llibres, roba i material escolar fet per l’alumnat, per a l’alumnat.</p>
+<a class="btn" href="#calc">Calcula quant estalvies</a><a class="btn o" href="#contacte">Participa</a>
+<div class="stats"><div><b data-n="120">0</b><span>llibres a recollir</span></div><div><b data-n="4">0</b><span>activitats</span></div><div><b data-n="0">0</b><span>euros per intercanviar</span></div></div>
+</div>
+<svg viewBox="0 0 320 260" role="img" aria-label="Il·lustració: llibres, samarreta i fletxa circular sobre muntanyes"><rect width="320" height="260" rx="28" fill="var(--soft)"/><path d="M0 200l70-90 50 60 50-70 150 100v60H0z" fill="var(--g)" opacity=".35"/><path d="M0 225l90-70 60 50 60-45 110 65v35H0z" fill="var(--g)" opacity=".6"/><circle cx="160" cy="100" r="52" fill="none" stroke="var(--o)" stroke-width="10" stroke-dasharray="230 100" stroke-linecap="round"/><path d="M200 60l-4 24 22-10z" fill="var(--o)"/><rect x="118" y="85" width="22" height="34" rx="3" fill="var(--g)"/><rect x="142" y="80" width="22" height="39" rx="3" fill="var(--o)"/><path d="M172 90l14-8 14 8-4 8-6-3v21h-16v-21l-6 3z" fill="var(--card)" stroke="var(--g)" stroke-width="3"/></svg>
+</section>
+
+<div class="band"><div class="in" id="idea">
+<h2>La nostra idea emprenedora</h2>
+<p>Cada setembre les famílies gasten molts diners en llibres i material que després queda oblidat en un armari, mentre hi ha companys que ho necessiten. <b>Hem detectat una necessitat:</b> un lloc senzill i de confiança dins l’institut on donar, canviar i reparar coses.</p>
+<div class="grid">
+<div class="card"><div class="e">💡</div><h3>Necessitat</h3><p>Estalviar diners i reduir residus a l’institut.</p></div>
+<div class="card"><div class="e">🤝</div><h3>Proposta de valor</h3><p>Tot en un sol lloc, gratuït o a preu simbòlic, gestionat per companys.</p></div>
+<div class="card"><div class="e">🌍</div><h3>Impacte</h3><p>Menys consum, més comunitat i un institut més sostenible.</p></div>
+</div></div></div>
+
+<section id="oferta">
+<h2>Què oferim</h2>
+<div class="grid">
+<div class="card"><div class="e">📚</div><h3>Banc de llibres</h3><p>Deixa els llibres de l’any passat i agafa els del curs que comences.</p></div>
+<div class="card"><div class="e">👕</div><h3>Mercat de segona mà</h3><p>Roba, sabatilles i complements cada trimestre al pati, amb música.</p></div>
+<div class="card"><div class="e">🧵</div><h3>Taller de reparació</h3><p>Arreglem cremalleres i motxilles i customitzem roba.</p></div>
+<div class="card"><div class="e">🎟️</div><h3>Punts Circulars</h3><p>Cada cosa que portes suma punts per canviar-los per altres articles.</p></div>
+</div>
+</section>
+
+<div class="band"><div class="in" id="calc">
+<h2>Calculadora d’estalvi</h2>
+<p>Quant podries estalviar en un curs amb el Racó Circular? (Estimació amb preus mitjans orientatius.)</p>
+<div class="card calc">
+<label>📚 Llibres que agafaries (≈ 15 € cadascun)<input type="number" id="c1" min="0" max="30" value="4"></label>
+<label>👕 Peces de roba (≈ 10 € cadascuna)<input type="number" id="c2" min="0" max="30" value="3"></label>
+<label>✏️ Material escolar (≈ 5 € cada article)<input type="number" id="c3" min="0" max="30" value="5"></label>
+<div class="res"><div><b id="r1">0 €</b>estalvi estimat</div><div><b id="r2">0</b>objectes amb segona vida</div><div><b id="r3">0</b>Punts Circulars (1 punt per objecte)</div></div>
+</div></div></div>
+
+<section id="public">
+<h2>A qui ens adrecem</h2>
+<p>Principalment a l’<b>alumnat d’ESO i Batxillerat</b> de l’institut, i de forma indirecta a les famílies i al professorat.</p>
+<p><span class="pill">Vull estalviar</span><span class="pill">M’agrada la moda</span><span class="pill">Penso en el planeta</span><span class="pill">Tinc coses que no faig servir</span><span class="pill">M’agrada crear</span></p>
+</section>
+
+<div class="band"><div class="in" id="novetats">
+<h2>Novetats</h2>
+<div class="tabs" id="tabs"><button class="on" data-f="all">Tot</button><button data-f="mercat">Mercat</button><button data-f="llibres">Llibres</button><button data-f="tallers">Tallers</button></div>
+<div class="news" data-t="mercat"><small>Pròximament</small><h3>Primer Mercat de Segona Mà</h3><p>Al pati, durant l’esbarjo. Porta una peça i emporta’t un punt!</p></div>
+<div class="news" data-t="llibres"><small>Aquesta setmana</small><h3>Obrim la recollida de llibres</h3><p>Deixa’ls a la caixa verda de consergeria.</p></div>
+<div class="news" data-t="tallers"><small>Ja disponible</small><h3>Taller de customització</h3><p>Apunta’t i porta una peça que vulguis renovar.</p></div>
+<div class="card poll" style="margin-top:1.5rem">
+<h3>Vota: què vols que organitzem primer?</h3>
+<div id="poll"></div><p id="pm" style="color:var(--mut);font-size:.85rem;margin:.3rem 0 0"></p>
+</div></div></div>
+
+<section id="pla">
+<h2>Pla del projecte</h2>
+<div class="grid">
+<div class="card"><h3>👥 Equip i tasques</h3><p><b>Coordinació:</b> organitza calendari i reunions.<br><b>Comunicació:</b> web, xarxes i cartells.<br><b>Logística:</b> recollida i estoc.<br><b>Finances:</b> punts i pressupost.</p></div>
+<div class="card sc"><h3>💶 Pressupost del primer trimestre</h3>
+<table><tr><th>Concepte</th><th>€</th></tr><tr><td>Caixes i prestatges (reutilitzats)</td><td>0</td></tr><tr><td>Cartells i etiquetes</td><td>-15</td></tr><tr><td>Materials del taller</td><td>-25</td></tr><tr><td>Aportació simbòlica al mercat</td><td>+60</td></tr><tr><th>Resultat</th><th>+20</th></tr></table></div>
+</div>
+</section>
+
+<div class="band"><div class="in" id="contacte">
+<h2>Contacte</h2>
+<p>Escriu-nos i obrirem el teu correu amb el missatge a punt. També ens trobaràs a l’esbarjo, al racó verd del pati.</p>
+<form id="f" novalidate>
+<div><input id="fn" placeholder="El teu nom i curs" autocomplete="name"><div class="err" id="e1"></div></div>
+<select id="ft"><option>Vull donar objectes</option><option>Vull agafar objectes</option><option>Vull ajudar com a voluntari/ària</option><option>Una altra cosa</option></select>
+<div><textarea id="fm" rows="4" placeholder="El teu missatge"></textarea><div class="err" id="e2"></div></div>
+<button class="btn" type="submit">Envia el missatge</button>
+</form>
+<p style="margin-top:1rem">📧 <a href="mailto:rgalvez_2023@inslluiscompanys.cat" style="color:var(--g)">rgalvez_2023@inslluiscompanys.cat</a><br>📸 Instagram: INS Lluís Companys<br>📍 INS Lluís Companys</p>
+</div></div>
+<footer>Racó Circular · Projecte Ripoll Emprèn · Fet amb ♻️ per l’alumnat</footer>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+// comptadors
+document.querySelectorAll("[data-n]").forEach(function(el){var n=+el.dataset.n,s=0;if(!n){el.textContent="0";return}
+var t=setInterval(function(){s+=Math.ceil(n/30);if(s>=n){s=n;clearInterval(t)}el.textContent=s},30)});
+// calculadora
+function calc(){var a=[1,2,3].map(function(i){return Math.max(0,Math.min(30,parseInt($("c"+i).value)||0))});
+$("r1").textContent=a[0]*15+a[1]*10+a[2]*5+" €";var t=a[0]+a[1]+a[2];$("r2").textContent=t;$("r3").textContent=t}
+["c1","c2","c3"].forEach(function(i){$(i).addEventListener("input",calc)});calc();
+// novetats
+$("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
+document.querySelectorAll(".news").forEach(function(n){n.hidden=b.dataset.f!=="all"&&n.dataset.t!==b.dataset.f})});
+// votació
+var opts=["Mercat de segona mà","Banc de llibres","Taller de reparació"],v=[0,0,0],mine=-1;
+try{var s=JSON.parse(localStorage.getItem("rc_poll")||"null");if(s&&s.v&&s.v.length===3){v=s.v;mine=s.m}}catch(e){}
+function save(){try{localStorage.setItem("rc_poll",JSON.stringify({v:v,m:mine}))}catch(e){}}
+function draw(){var t=v[0]+v[1]+v[2],h="";
+opts.forEach(function(n,i){var p=t?Math.round(v[i]/t*100):0;
+h+='<button data-i="'+i+'" class="'+(mine===i?"me":"")+'"><i style="width:'+(mine>=0?p:0)+'%"></i><span>'+n+(mine>=0?" · "+v[i]+" ("+p+"%)":"")+"</span></button>"});
+$("poll").innerHTML=h;
+$("pm").textContent=mine>=0?"Has votat. Pots canviar el vot. Els resultats es guarden només en aquest dispositiu.":"Toca una opció per votar."}
+$("poll").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var i=+b.dataset.i;
+if(mine>=0)v[mine]=Math.max(0,v[mine]-1);v[i]++;mine=i;save();draw()});draw();
+// contacte
+$("f").addEventListener("submit",function(e){e.preventDefault();
+var n=$("fn").value.trim(),m=$("fm").value.trim();
+$("e1").textContent=n.length<2?"Escriu el teu nom.":"";$("e2").textContent=m.length<5?"Escriu un missatge una mica més llarg.":"";
+if(n.length<2||m.length<5)return;
+location.href="mailto:rgalvez_2023@inslluiscompanys.cat?subject="+encodeURIComponent("Racó Circular: "+$("ft").value)+"&body="+encodeURIComponent(m+"\n\n— "+n)});
+// menú actiu
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){
+document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id)})}})},{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("[id]").forEach(function(s){if(document.querySelector('#nav a[href="#'+s.id+'"]'))io.observe(s)})}
+</script>
+</body>
+</html>
